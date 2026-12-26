@@ -1,0 +1,58 @@
+/* Paletas de color. La que se ve al entrar es la de data-theme en la etiqueta <html> de index.html.
+   Para agregar una: copia un bloque, cambia su nombre y añádela a "themes" en js/config.js.
+
+   --deep        fondo del inicio
+   --dark        secciones oscuras
+   --ink         texto sobre fondos claros
+   --mid         presentación y tarjetas de color, con texto blanco
+   --accent      secciones de color y detalles
+   --accent2     texto sobre fondos oscuros
+   --cream       secciones claras
+   --highlight   botones, para que llamen la atención
+   --highlight2  etiquetas */
+
+:root,
+[data-theme='verde'] {
+  --deep: #0b1a00;
+  --dark: #255000;
+  --ink: #142b00;
+  --mid: #588100;
+  --accent: #8db600;
+  --accent2: #f1f8d4;
+  --cream: #fcfaeb;
+  --highlight: #fed353;
+  --highlight2: #f6a700;
+}
+[data-theme='lila'] {
+  --deep: #08060a;
+  --dark: #2a1d2e;
+  --ink: #2a1d2e;
+  --mid: #7a56b3;
+  --accent: #cdb6f2;
+  --accent2: #ece2fb;
+  --cream: #f8f2ea;
+  --highlight: #ffd23f;
+  --highlight2: #ffd23f;
+}
+[data-theme='azul'] {
+  --deep: #050a14;
+  --dark: #10203a;
+  --ink: #10203a;
+  --mid: #2f5fa8;
+  --accent: #ffc845;
+  --accent2: #ffeec4;
+  --cream: #fbf6ec;
+  --highlight: #ff9a3d;
+  --highlight2: #ff9a3d;
+}
+[data-theme='vino'] {
+  --deep: #0b0507;
+  --dark: #331820;
+  --ink: #331820;
+  --mid: #b3402f;
+  --accent: #ffab91;
+  --accent2: #ffe3d8;
+  --cream: #fbf3ea;
+  --highlight: #f6c65b;
+  --highlight2: #f6c65b;
+}

@@ -1,0 +1,155 @@
+/* Formación y cursos */
+.studies {
+  background: var(--mid);
+  color: #fff;
+  padding: clamp(80px, 9vw, 110px) 0 clamp(90px, 11vw, 130px);
+  overflow: hidden;
+}
+.studies__cap {
+  width: clamp(110px, 12vw, 150px);
+  margin: 0 auto 14px;
+}
+.studies__diplomas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 40px);
+  max-width: 1000px;
+  margin: clamp(40px, 5vw, 60px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.diploma {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(34px, 4vw, 52px) clamp(30px, 4vw, 50px) clamp(70px, 7vw, 84px);
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.7);
+  rotate: -2.5deg;
+  transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.diploma:nth-child(even) {
+  rotate: 2deg;
+}
+.diploma:hover {
+  rotate: 0deg;
+}
+/* Marco del diploma */
+.diploma::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 2px solid var(--mid);
+  outline: 1px solid var(--mid);
+  outline-offset: -7px;
+  border-radius: 6px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.diploma h3 {
+  margin: 0;
+  font: 800 clamp(24px, 2.8vw, 36px)/1.08 var(--sans);
+  letter-spacing: -0.03em;
+}
+.diploma p {
+  margin: 0;
+  font-weight: 600;
+}
+.diploma__seal {
+  position: absolute;
+  right: 28px;
+  bottom: -22px;
+  width: clamp(78px, 8vw, 100px);
+  rotate: 8deg;
+}
+
+/* Cursos: etiquetas pegadas */
+.studies__next {
+  margin-top: clamp(100px, 11vw, 140px);
+}
+.courses {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 44px clamp(24px, 3.4vw, 48px);
+  margin-top: clamp(36px, 4vw, 52px);
+}
+.courses h3 {
+  margin: 0 0 20px;
+  font: 700 20px/1.2 var(--sans);
+}
+.courses ul {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.course {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 8px;
+  border: 2px solid var(--dark);
+  border-radius: 20px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 700 16px/1.2 var(--sans);
+  rotate: -1.8deg;
+  transition:
+    rotate 0.35s cubic-bezier(0.3, 1.7, 0.5, 1),
+    scale 0.35s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.course:nth-child(even) {
+  margin-left: 18px;
+  rotate: 1.6deg;
+}
+.course:hover {
+  rotate: 0deg;
+  scale: 1.06;
+}
+.course__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+span.course__icon {
+  padding: 9px;
+  border-radius: 12px;
+  background: var(--dark);
+  color: var(--accent2);
+}
+.course b {
+  flex: none;
+  padding: 0.35em 0.7em;
+  border-radius: 999px;
+  background: var(--highlight);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .courses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .courses > :first-child {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 680px) {
+  .studies__diplomas,
+  .courses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .courses > :first-child {
+    grid-row: auto;
+  }
+  .studies__diplomas {
+    gap: 46px;
+  }
+  .course:nth-child(even) {
+    margin-left: 10px;
+  }
+}

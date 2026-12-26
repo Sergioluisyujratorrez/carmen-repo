@@ -1,0 +1,44 @@
+/* Intro animada */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--dark);
+  display: grid;
+  place-items: center;
+}
+.loader svg {
+  width: min(80vw, 610px);
+  overflow: visible;
+}
+.loader text {
+  font: 700 120px var(--hand);
+  fill: transparent;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: draw 2.3s ease forwards;
+}
+@keyframes draw {
+  70% {
+    fill: transparent;
+  }
+  to {
+    stroke-dashoffset: 0;
+    fill: var(--accent);
+  }
+}
+.loader__count,
+.loader__skip {
+  position: absolute;
+  bottom: 26px;
+  color: var(--accent2);
+}
+.loader__count {
+  left: clamp(16px, 4vw, 44px);
+}
+.loader__skip {
+  right: clamp(16px, 4vw, 44px);
+  height: 44px;
+}

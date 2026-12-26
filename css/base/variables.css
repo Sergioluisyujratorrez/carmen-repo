@@ -1,0 +1,6 @@
+/* Fuentes: si cambias una, cámbiala también en el <link> de index.html */
+:root {
+  --sans: 'Mona Sans', system-ui, sans-serif; /* toda la página */
+  --hand: 'Caveat', cursive; /* logo */
+  color-scheme: dark;
+}

@@ -1,0 +1,54 @@
+/* Botón flotante de WhatsApp */
+.wa {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 45; /* debajo del menú y de la ventana de video */
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 13px;
+  border: 3px solid var(--cream); /* lo separa de cualquier fondo, también del verde */
+  border-radius: 999px;
+  background: #1a9f59;
+  color: #fff;
+  box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.3s;
+}
+.loading .wa {
+  transform: scale(0);
+}
+.wa svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+.wa__label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 700 15px var(--sans);
+  opacity: 0;
+  transition:
+    max-width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.3s;
+}
+.wa:focus-visible .wa__label {
+  max-width: 110px;
+  margin: 0 10px 0 6px;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .wa:hover {
+    background: #14804a;
+  }
+  .wa:hover .wa__label {
+    max-width: 110px;
+    margin: 0 10px 0 6px;
+    opacity: 1;
+  }
+}

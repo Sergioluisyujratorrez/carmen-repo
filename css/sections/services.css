@@ -1,0 +1,94 @@
+/* Servicios: recorrido horizontal */
+.services {
+  position: relative; /* por encima del inicio en pantallas muy altas */
+  background: var(--accent);
+  color: var(--ink);
+}
+.svc-pin {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(96px, 10vw, 120px) 0 30px;
+  overflow: hidden;
+}
+.svc__track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(50px, 6vw, 84px);
+  width: max-content;
+  padding: 40px clamp(30px, 8vw, 120px) 70px;
+  margin-top: 24px;
+}
+.svc__line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.svc__line path {
+  fill: none;
+  stroke: var(--dark);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.svc {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: clamp(220px, 23vw, 280px);
+  min-height: clamp(240px, 24vw, 290px);
+  margin-top: var(--y);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 50px 22px 22px; /* arriba, el espacio del número */
+  border: 2px solid var(--dark);
+  border-radius: 20px;
+  background: var(--b);
+  color: var(--f);
+  transform: rotate(var(--r));
+  box-shadow: 0 22px 40px -24px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.35s,
+    color 0.35s;
+}
+.svc:hover {
+  transform: rotate(0) translateY(-14px) scale(1.04);
+  background: var(--hb);
+  color: var(--hf);
+}
+.svc__n {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font: 700 13px var(--sans);
+}
+.svc h3 {
+  margin: 0;
+  font: 800 clamp(22px, 2.2vw, 28px)/1.05 var(--sans);
+  letter-spacing: -0.02em;
+}
+.svc p {
+  margin: 0;
+  font: 400 15px/1.4 var(--sans);
+}
+/* Celular acostado: tarjetas más bajas para que entren completas */
+@media (max-height: 520px) {
+  .svc-pin {
+    padding-bottom: 6px;
+  }
+  .svc__track {
+    margin-top: 0;
+    padding-block: 24px 22px;
+  }
+  .svc {
+    width: 270px;
+    min-height: 200px;
+    margin-top: calc(var(--y) * 0.35);
+  }
+}

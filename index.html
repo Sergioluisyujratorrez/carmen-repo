@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="verde">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carmen Rosa Poma Quispe | Diseñadora y editora gráfica</title>
+  <meta name="description" content="Portafolio de Carmen Rosa Poma Quispe, diseñadora y editora gráfica: flyers, publicaciones para redes sociales, branding y videos.">
+  <meta name="claude:search" content="Portafolio personal de una comunicóloga, diseñadora gráfica y editora audiovisual: intro animada con logo, espiral 3D de tarjetas que gira, texto que aparece letra por letra, servicios en recorrido horizontal unidos por una línea, proyectos en filas que se mueven, videos, currículum con línea de tiempo y contacto. Colores a elegir: verde con amarillo, lila, azul o vino.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,400..800;1,500&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <!-- Aplica la paleta que eligió el visitante antes de mostrar la página, para que no parpadee -->
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body class="loading">
+
+<!-- ================= INTRO (preloader) ================= -->
+<div class="loader" id="loader">
+  <svg viewBox="0 0 580 160" aria-hidden="true"><text x="290" y="112" text-anchor="middle">Carmen Rosa</text></svg>
+  <span class="loader__count label" id="count">000</span>
+  <button class="loader__skip label" id="skip">Saltar</button>
+</div>
+
+<!-- ================= MENÚ ================= -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#inicio" aria-label="Inicio">Carmen Rosa<small>Poma Quispe</small></a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#destacados"><span class="roll"><span>Proyectos</span><span>Proyectos</span></span></a>
+    <a href="#contenido-digital"><span class="roll"><span>Contenido digital</span><span>Contenido digital</span></span></a>
+    <a href="#videos"><span class="roll"><span>Producción audiovisual</span><span>Producción audiovisual</span></span></a>
+    <a href="#servicios"><span class="roll"><span>Lo que puedo crear</span><span>Lo que puedo crear</span></span></a>
+    <a href="#sobre-mi"><span class="roll"><span>Sobre mí</span><span>Sobre mí</span></span></a>
+  </nav>
+  <div class="picker" id="picker">
+    <button class="picker__toggle" id="pickerToggle" aria-label="Elegir colores" title="Elegir colores" aria-expanded="false" aria-controls="pickerMenu"></button>
+    <div class="picker__menu" id="pickerMenu" hidden></div>
+  </div>
+  <button class="burger" id="burger" aria-expanded="false">Menú</button>
+  <a class="btn" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp><span class="roll"><span>Hablemos</span><span>Hablemos</span></span></a>
+</header>
+
+<!-- ================= HERO: espiral 3D de tarjetas ================= -->
+<section class="hero" id="inicio">
+  <div class="helix-stage"><div class="helix" id="helix"></div></div>
+  <div class="hero__veil"></div>
+  <h1 class="sr">Carmen Rosa Poma Quispe</h1>
+  <div class="hero__msg" id="heroMsg" aria-hidden="true"></div>
+  <a class="hero__down" href="#nosotros" aria-label="Bajar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+  </a>
+</section>
+
+<!-- Desvanecido que une el inicio con Nosotros -->
+<div class="hero-fade" aria-hidden="true"></div>
+
+<!-- ================= PRESENTACIÓN: frase que sube palabra por palabra ================= -->
+<section class="about" id="nosotros">
+  <p class="label about__label">Soy Comunicóloga</p>
+  <!-- Cambia el texto libremente. Las palabras dentro de <span data-sticker="..."> llevan una etiqueta flotante. -->
+  <p class="about__text" id="aboutText">Transformo <span data-sticker="Ideas con propósito">ideas</span> en contenido <span data-sticker="Diseño que comunica">visual</span> que comunica, conecta y <span data-sticker="Historias que conectan">destaca.</span></p>
+  <p class="about__sub rv">Estrategia, diseño y edición audiovisual para crear contenido con propósito.</p>
+</section>
+
+<!-- ================= CINTA CON NOMBRE Y OFICIO ================= -->
+<div class="band">
+  <div class="band__track" id="band"></div>
+</div>
+
+<!-- ================= SERVICIOS: recorrido horizontal unido por una línea ================= -->
+<section class="services" id="servicios">
+  <div class="svc-pin" id="svcPin">
+    <div class="wrap">
+      <h2 class="sec-title rv">Lo que puedo hacer</h2>
+      <p class="sec-sub rv">Ideas que toman forma a través del diseño, el video y la comunicación digital.</p>
+    </div>
+    <div class="svc__track" id="svcTrack">
+      <svg class="svc__line" id="svcLine" aria-hidden="true"><path id="svcPath"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROYECTOS DESTACADOS: dos filas en movimiento ================= -->
+<section class="feat" id="destacados">
+  <div class="feat__head wrap">
+    <h2 class="sec-title rv">Proyectos destacados</h2>
+    <a class="btn" href="#destacados"><span class="roll"><span>Ver todos</span><span>Ver todos</span></span></a>
+  </div>
+  <div class="feat__rows">
+    <div class="feat__row" id="featA"></div>
+    <div class="feat__row" id="featB"></div>
+  </div>
+</section>
+
+<!-- ================= VIDEOS ================= -->
+<section class="videos" id="videos">
+  <div class="wrap">
+    <h2 class="sec-title rv">PRODUCCIÓN AUDIOVISUAL</h2>
+    <p class="sec-sub rv">Videos institucionales, contenido educativo y piezas creativas para redes sociales. Desde la idea y el guion hasta la edición final.</p>
+    <p class="label vgrid__lab">YouTube</p>
+    <div class="vgrid" id="vgrid"></div>
+    <h2 class="sec-title videos__next rv" id="contenido-digital">Contenido digital</h2>
+    <p class="label vgrid__lab">TikTok</p>
+    <div class="vgrid vgrid--reels" id="reels"></div>
+  </div>
+</section>
+<div class="vmodal" id="vmodal" hidden>
+  <button class="vclose" id="vclose" aria-label="Cerrar">✕</button>
+  <div class="vbox" id="vbox"></div>
+  <a class="vlink label" id="vlink" target="_blank" rel="noopener" hidden></a>
+</div>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section class="profile" id="sobre-mi">
+  <div class="wrap">
+    <h2 class="sec-title rv">Sobre mí</h2>
+    <div class="profile__grid">
+      <div class="profile__card">
+        <p class="profile__hello">Hola, soy Carmen.</p>
+        <p class="profile__lead">Creativa por naturaleza y apasionada por la comunicación visual.</p>
+      </div>
+      <div class="profile__text">
+        <p>Me desarrollo en el mundo del diseño gráfico, la edición audiovisual y el marketing digital, creando contenidos que combinan creatividad, estrategia y narrativa.</p>
+        <p>Mi experiencia en comunicación institucional me ha permitido trabajar desde la idea y el guion hasta la producción y edición de piezas para diferentes plataformas.</p>
+        <p>Me gusta explorar nuevas herramientas, aprender constantemente y encontrar formas originales de comunicar.</p>
+      </div>
+    </div>
+    <p class="profile__close rv">Creo que detrás de cada buen contenido hay una idea que merece ser contada. <mark>Y mi trabajo es darle forma.</mark></p>
+  </div>
+</section>
+
+<!-- ================= MI TRAYECTORIA: un camino que se pinta al bajar ================= -->
+<section class="road" id="trayectoria">
+  <div class="wrap">
+    <h2 class="sec-title rv">Mi trayectoria</h2>
+    <p class="sec-sub rv">Experiencia en comunicación institucional, producción audiovisual y creación de contenidos para plataformas digitales.</p>
+    <!-- Cada <li class="stop"> es una parada. El camino se acomoda solo si agregas o quitas alguna. -->
+    <div class="road__track" id="roadTrack">
+      <svg class="road__svg" aria-hidden="true">
+        <path class="road__base"/><path class="road__paint" id="roadPaint"/><path class="road__dashes"/>
+        <g id="roadBrush" stroke="var(--dark)" stroke-width=".9" stroke-linejoin="round">
+          <path d="M0 0C.8 4 5 6 5 11c0 3-2 4-2 5h-6c0-1-2-2-2-5C-5 6-.8 4 0 0z" fill="var(--accent)"/><path d="M-3 16h6v5h-6z" fill="#e9e9e9"/><path d="M-3 21h6c1 4-.4 7-1.6 11q-1.4 2.4-2.8 0C-2.6 28-4 25-3 21z" fill="var(--highlight)"/>
+        </g>
+      </svg>
+      <ol class="road__stops">
+        <li class="stop">
+          <div class="stop__card">
+            <p class="stop__date">Enero – diciembre 2017</p>
+            <h3>Locutora de programa musical “Proyecto X”</h3>
+            <p class="stop__place">Radio UPEA</p>
+            <p>Locución y conducción de programa musical. Preparación y presentación de contenidos radiales.</p>
+          </div>
+          <span class="stop__pin"></span>
+          <div class="stop__art loop" data-drawing="vinyl"></div>
+        </li>
+        <li class="stop">
+          <div class="stop__card">
+            <p class="stop__date">Octubre 2018</p>
+            <h3>Presentadora en entrega de inmobiliarios</h3>
+            <p class="stop__place">Gobierno Autónomo Municipal de El Alto</p>
+          </div>
+          <span class="stop__pin"></span>
+          <div class="stop__art loop" data-drawing="megaphone"></div>
+        </li>
+        <li class="stop">
+          <div class="stop__card">
+            <p class="stop__date">Febrero – octubre 2019</p>
+            <h3>Locutora de programa juvenil</h3>
+            <p class="stop__place">Radio Enlace</p>
+            <p>Conducción y locución de programa radial juvenil. Preparación y presentación de contenidos.</p>
+          </div>
+          <span class="stop__pin"></span>
+          <div class="stop__art loop" data-drawing="mic"></div>
+        </li>
+        <li class="stop">
+          <div class="stop__card">
+            <p class="stop__date loop"><span class="stop__now blink"></span>Actualidad</p>
+            <h3>Contenidos audiovisuales y digitales</h3>
+            <p class="stop__place">Posgrado de la Universidad Pública de El Alto</p>
+            <p>Planificación, producción, grabación, edición y difusión.</p>
+          </div>
+          <span class="stop__pin"></span>
+          <div class="stop__art loop" data-drawing="clapper"></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONOCIMIENTOS Y PROGRAMAS ================= -->
+<section class="skills" id="conocimientos">
+  <div class="wrap">
+    <h2 class="sec-title rv">Conocimientos</h2>
+    <ul class="skills__grid">
+      <li class="skill">
+        <span class="skill__art loop" data-drawing="camera"></span>
+        Producción y gestión de contenidos audiovisuales institucionales.
+      </li>
+      <li class="skill">
+        <span class="skill__art loop" data-drawing="script"></span>
+        Desarrollo de guiones para videos informativos, educativos y promocionales.
+      </li>
+      <li class="skill">
+        <span class="nets loop"><img src="img/logos/tiktok.svg" alt="" style="--i:0"><img src="img/logos/instagram.svg" alt="" style="--i:1"><img src="img/logos/facebook.svg" alt="" style="--i:2"><img src="img/logos/youtube.svg" alt="" style="--i:3"><img src="img/logos/threads.svg" alt="" style="--i:4"></span>
+        Creación y adaptación de contenidos para TikTok, Instagram, Facebook, YouTube y Threads.
+      </li>
+      <li class="skill">
+        <span class="skill__art loop" data-drawing="formats"></span>
+        Edición de piezas en formatos vertical, cuadrado y horizontal.
+      </li>
+      <li class="skill">
+        <span class="skill__art loop" data-drawing="voice"></span>
+        Grabación, locución y edición de voz en off.
+      </li>
+      <li class="skill">
+        <span class="skill__art loop" data-drawing="tv"></span>
+        Participación en la producción de programas de televisión institucional.
+      </li>
+      <li class="skill">
+        <span class="skill__art loop" data-drawing="chart"></span>
+        Elaboración y seguimiento de reportes de rendimiento de contenidos digitales.
+      </li>
+    </ul>
+    <h2 class="sec-title skills__next rv">Programas</h2>
+    <ul class="dock" id="dock">
+      <li class="app loop" style="--i:0"><span class="app__icon"><img src="img/logos/capcut.svg" alt=""></span>CapCut</li>
+      <li class="app loop" style="--i:1"><span class="app__icon"><img src="img/logos/premiere-pro.svg" alt=""></span>Adobe Premiere Pro</li>
+      <li class="app loop" style="--i:2"><span class="app__icon"><img src="img/logos/after-effects.svg" alt=""></span>After Effects</li>
+      <li class="app loop" style="--i:3"><span class="app__icon"><img src="img/logos/photoshop.svg" alt=""></span>Photoshop</li>
+      <li class="app loop" style="--i:4"><span class="app__icon"><img src="img/logos/davinci-resolve.webp" alt=""></span>DaVinci Resolve</li>
+      <li class="app loop" style="--i:5"><span class="app__icon"><img src="img/logos/canva.svg" alt=""></span>Canva</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FORMACIÓN Y CURSOS ================= -->
+<section class="studies" id="formacion">
+  <div class="wrap">
+    <div class="studies__cap loop" data-drawing="cap"></div>
+    <h2 class="sec-title rv">Formación</h2>
+    <ul class="studies__diplomas">
+      <li class="diploma">
+        <h3>Diplomado en Diseño Gráfico Digital</h3>
+        <p>Posgrado, Universidad Pública de El Alto</p>
+        <span class="diploma__seal" data-drawing="seal"></span>
+      </li>
+      <li class="diploma">
+        <h3>Licenciatura en Ciencias de la Comunicación Social</h3>
+        <p>Universidad Pública de El Alto</p>
+        <span class="diploma__seal" data-drawing="seal"></span>
+      </li>
+    </ul>
+    <h2 class="sec-title studies__next rv">Cursos</h2>
+    <div class="courses">
+      <div>
+        <h3>Audiovisual y diseño</h3>
+        <ul>
+          <li class="course"><span class="course__icon loop" data-drawing="photo"></span>Fotografía DSLR <b>2022</b></li>
+          <li class="course"><img class="course__icon" src="img/logos/premiere-pro.svg" alt="">Edición de Video con Adobe Premiere Pro <b>2022</b></li>
+          <li class="course"><img class="course__icon" src="img/logos/after-effects.svg" alt="">Adobe After Effects <b>2022</b></li>
+          <li class="course"><img class="course__icon" src="img/logos/photoshop.svg" alt="">Adobe Photoshop <b>2022</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Herramientas digitales</h3>
+        <ul>
+          <li class="course"><img class="course__icon" src="img/logos/excel.svg" alt="">Excel Intermedio–Avanzado <b>2023</b></li>
+          <li class="course"><span class="course__icon loop" data-drawing="files"></span>Ofimática <b>2023</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Investigación y producción académica</h3>
+        <ul>
+          <li class="course"><span class="course__icon loop" data-drawing="book"></span>Elaboración de Tesis <b>2023</b></li>
+          <li class="course"><span class="course__icon loop" data-drawing="page"></span>Elaboración de Monografía <b>2023</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACTO ================= -->
+<section class="contact" id="contacto">
+  <p class="contact__q">¿Tienes una idea?</p>
+  <a class="big" id="bigBtn" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp>HABLEMOS</a>
+  <p>Escríbeme y le doy forma a tu idea.</p>
+</section>
+
+<!-- ================= PIE DE PÁGINA ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <h2 class="foot__big">Ideas que se vuelven marcas.</h2>
+      <a class="btn" href="https://wa.me/" target="_blank" rel="noopener" data-whatsapp><span class="roll"><span>Hablemos</span><span>Hablemos</span></span></a>
+    </div>
+    <div class="foot__bottom">
+      <small>© 2026 Carmen Rosa Poma Quispe</small>
+      <!-- Crédito de develoweb. El número y el mensaje van en el enlace: wa.me/NÚMERO?text=MENSAJE -->
+      <p class="credit">
+        Elaborado por
+        <a class="credit__name" href="https://wa.me/59176987972?text=Hola%20Develoweb%2C%20vi%20el%20portafolio%20de%20Carmen%20Rosa%20y%20quiero%20una%20p%C3%A1gina%20web%20as%C3%AD." target="_blank" rel="noopener" title="Quiero una web así" data-cursor="¡Quiero una web así!">develoweb</a>
+        <a class="credit__tiktok" href="https://www.tiktok.com/@develoweb" target="_blank" rel="noopener" aria-label="TikTok de develoweb"><img src="img/logos/tiktok.svg" alt=""></a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp. El número y el mensaje están en js/config.js -->
+<a class="wa" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-whatsapp>
+  <span class="wa__label" aria-hidden="true">Escríbeme</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Etiqueta que sigue al mouse en proyectos y videos -->
+<div class="pcursor" id="pcursor" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

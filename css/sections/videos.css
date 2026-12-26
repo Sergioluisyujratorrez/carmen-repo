@@ -1,0 +1,111 @@
+/* Videos */
+.videos {
+  background: var(--dark);
+  color: var(--accent2);
+  padding: clamp(90px, 11vw, 140px) 0;
+  overflow: hidden; /* las tarjetas entran inclinadas y se asoman por los lados */
+}
+.vgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(12px, 1.6vw, 20px);
+}
+.vgrid--reels {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.vgrid__lab {
+  margin: 56px 0 24px;
+}
+.videos__next {
+  margin-top: clamp(80px, 9vw, 120px);
+  scroll-margin-top: 150px; /* el menú no tapa el título */
+}
+@media (max-width: 1000px) {
+  .vgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vgrid--reels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* En celular, cada grupo es una fila que se desliza con el dedo */
+@media (max-width: 600px) {
+  .vgrid,
+  .vgrid--reels {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 14px;
+    margin-inline: -16px;
+    padding: 0 16px 8px;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 16px;
+    scrollbar-width: none;
+  }
+  .vgrid--reels {
+    grid-auto-columns: 46%;
+  }
+  .vgrid::-webkit-scrollbar {
+    display: none;
+  }
+  .vcard {
+    scroll-snap-align: start;
+  }
+}
+.vcard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+.vthumb {
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+}
+.vgrid--reels .vthumb {
+  aspect-ratio: 9/16;
+}
+.vthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s;
+}
+.vcard:hover img {
+  transform: scale(1.05);
+}
+.vplay {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s;
+}
+.vcard:hover .vplay {
+  transform: scale(1.15);
+}
+.vmeta b {
+  display: block;
+  margin-bottom: 6px;
+  font: 700 17px/1.25 var(--sans);
+  letter-spacing: -0.01em;
+}
+.vgrid--reels .vmeta b {
+  font-size: 15px;
+}
+.vmeta span {
+  font: 700 12px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}

@@ -1,0 +1,86 @@
+/* Menú superior */
+.nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 50;
+  width: min(1200px, calc(100% - 24px));
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 26px);
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dark) 92%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--accent2);
+  white-space: nowrap;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+}
+.nav__logo {
+  flex: none; /* el nombre nunca se encoge ni se corta */
+  display: grid;
+  justify-items: center;
+  font: 700 32px/0.8 var(--hand);
+  color: var(--accent);
+}
+.nav__logo small {
+  font: 500 10px/1.4 var(--sans);
+  color: var(--accent2);
+}
+.nav__links {
+  display: flex;
+  gap: clamp(12px, 1.8vw, 24px);
+}
+.nav__links a {
+  font: 700 12px var(--sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 8px 0;
+}
+.nav .picker {
+  margin-left: auto; /* los colores y Hablemos van a la derecha */
+}
+.burger {
+  display: none;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 700 12px var(--sans);
+  text-transform: uppercase;
+}
+/* Con menos ancho los nombres del menú no entran en una línea */
+@media (max-width: 1140px) {
+  .nav__links {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+  .nav.open .nav__links {
+    display: grid;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    gap: 4px;
+    padding: 16px 22px;
+    border-radius: 24px;
+    background: var(--dark);
+  }
+  .nav.open .nav__links a {
+    padding: 13px 0;
+    font-size: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .nav .btn {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .nav__logo {
+    font-size: 27px;
+  }
+}

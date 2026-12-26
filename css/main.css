@@ -1,0 +1,32 @@
+/* Punto de entrada de los estilos. El orden define qué regla gana: de lo general a lo específico. */
+
+/* Base */
+@import url('base/variables.css');
+@import url('base/themes.css');
+@import url('base/reset.css');
+@import url('base/utilities.css');
+
+/* Componentes */
+@import url('components/button.css');
+@import url('components/loader.css');
+@import url('components/nav.css');
+@import url('components/theme-picker.css');
+@import url('components/cursor.css');
+@import url('components/cursor-light.css');
+@import url('components/drawings.css');
+@import url('components/video-modal.css');
+@import url('components/whatsapp.css');
+
+/* Secciones, en el orden en que aparecen en la página */
+@import url('sections/hero.css');
+@import url('sections/about.css');
+@import url('sections/band.css');
+@import url('sections/services.css');
+@import url('sections/projects.css');
+@import url('sections/videos.css');
+@import url('sections/profile.css');
+@import url('sections/road.css');
+@import url('sections/skills.css');
+@import url('sections/studies.css');
+@import url('sections/contact.css');
+@import url('sections/footer.css');

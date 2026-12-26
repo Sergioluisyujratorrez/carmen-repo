@@ -1,0 +1,84 @@
+/* Selector de paleta de colores */
+.picker__toggle {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--accent2);
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0 33%, var(--highlight) 0 67%, var(--mid) 0);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Zona para tocar con el dedo, más grande que el círculo */
+.picker__toggle::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+.picker__toggle:hover,
+.picker__toggle[aria-expanded='true'] {
+  transform: rotate(120deg);
+}
+.picker__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1;
+  width: min(300px, 100%);
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--dark);
+  color: var(--accent2);
+  box-shadow: 0 24px 50px -16px rgba(0, 0, 0, 0.7);
+}
+.picker__menu[hidden] {
+  display: none;
+}
+.picker__title {
+  margin: 0 0 10px 10px;
+}
+.picker__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 14px;
+  color: inherit;
+  font: 600 15px var(--sans);
+  text-align: left;
+}
+.picker__option:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.picker__option[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.16);
+}
+/* Cada muestra lleva su propio data-theme, así toma los colores de esa paleta */
+.picker__swatch {
+  display: flex;
+  flex: none;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.picker__swatch i {
+  width: 18px;
+  height: 22px;
+}
+.picker__swatch i:nth-child(1) {
+  background: var(--dark);
+}
+.picker__swatch i:nth-child(2) {
+  background: var(--mid);
+}
+.picker__swatch i:nth-child(3) {
+  background: var(--accent);
+}
+.picker__swatch i:nth-child(4) {
+  background: var(--highlight2);
+}
+.picker__swatch i:nth-child(5) {
+  background: var(--highlight);
+}

@@ -1,0 +1,231 @@
+/* Mi trayectoria: un camino que se pinta al bajar, con una parada por trabajo.
+   El camino pasa por cada .stop__pin: para moverlo, cambia el "left" de los pines. */
+.road {
+  background: var(--dark);
+  color: var(--accent2);
+  padding: clamp(90px, 11vw, 140px) 0 clamp(90px, 10vw, 130px);
+  overflow: hidden;
+}
+.road__track {
+  position: relative;
+  max-width: 1080px;
+  margin: 26px auto 0;
+  padding-top: 110px;
+  --road: 46px; /* ancho del camino */
+}
+.road__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.road__svg > path {
+  fill: none;
+  stroke-width: var(--road);
+  stroke-linecap: round;
+}
+.road__svg > .road__base {
+  stroke: color-mix(in srgb, var(--accent2) 16%, var(--dark));
+}
+.road__svg > .road__paint {
+  stroke: var(--accent);
+}
+.road__svg > .road__dashes {
+  stroke: var(--dark);
+  stroke-width: 4px;
+  stroke-dasharray: 16 18;
+}
+.road__stops {
+  display: grid;
+  gap: 74px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 230px;
+  --card: var(--cream);
+  --text: var(--ink);
+  --tilt: -2deg;
+}
+.stop:nth-child(even) {
+  --tilt: 2deg;
+}
+.stop:nth-child(2) {
+  --card: var(--accent);
+}
+.stop:nth-child(3) {
+  --card: var(--mid);
+  --text: #fff;
+}
+.stop:nth-child(4) {
+  --card: var(--highlight);
+}
+.stop__card {
+  position: relative;
+  width: 50%;
+  padding: 46px clamp(22px, 2.8vw, 34px) clamp(24px, 2.8vw, 32px);
+  border-radius: 26px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.75);
+  rotate: var(--tilt);
+  transition:
+    rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stop:nth-child(even) .stop__card {
+  margin-left: auto;
+}
+.stop__card:hover {
+  rotate: 0deg;
+  scale: 1.03;
+}
+.stop__card h3 {
+  margin: 0 0 8px;
+  font: 800 clamp(22px, 2.4vw, 31px)/1.1 var(--sans);
+  letter-spacing: -0.03em;
+}
+.stop__card p {
+  margin: 0;
+}
+.stop__card .stop__place {
+  font-weight: 700;
+}
+.stop__card .stop__place + p {
+  margin-top: 10px;
+}
+.stop__card .stop__date {
+  position: absolute;
+  top: -19px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.55em 1.1em;
+  border: 2px solid var(--dark);
+  border-radius: 999px;
+  background: var(--highlight2);
+  color: var(--ink);
+  font: 700 15px/1.2 var(--sans);
+  rotate: -3deg;
+}
+.stop:nth-child(4) .stop__date {
+  background: var(--cream);
+}
+.stop__now {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5352b;
+}
+.stop__art {
+  position: absolute;
+  right: 1%;
+  width: 23%;
+  aspect-ratio: 1;
+}
+.stop:nth-child(even) .stop__art {
+  right: auto;
+  left: 1%;
+}
+
+/* El pin no ocupa lugar: su punto exacto es por donde pasa el camino */
+.stop__pin {
+  position: absolute;
+  top: 50%;
+  left: 62%;
+}
+.stop:nth-child(even) .stop__pin {
+  left: 38%;
+}
+.stop__pin::before {
+  content: '';
+  position: absolute;
+  left: -21px;
+  bottom: 8px;
+  width: 42px;
+  height: 42px;
+  border: 11px solid var(--highlight);
+  border-radius: 50% 50% 50% 0;
+  background: var(--dark);
+  box-shadow: -3px 3px 0 2px var(--dark);
+  transform: rotate(-45deg);
+  transition:
+    transform 0.55s cubic-bezier(0.3, 1.7, 0.5, 1),
+    translate 0.55s cubic-bezier(0.3, 1.7, 0.5, 1),
+    opacity 0.2s;
+}
+.stop:not(.is-reached) .stop__pin::before {
+  opacity: 0;
+  translate: 0 -70px;
+  transform: rotate(-45deg) scale(0.4);
+}
+
+@media (max-width: 760px) {
+  .road__track {
+    margin-top: 10px;
+    padding-top: 80px;
+    --road: 24px;
+  }
+  .road__svg > .road__dashes {
+    stroke-width: 3px;
+    stroke-dasharray: 9 11;
+  }
+  .road__stops {
+    gap: 78px;
+  }
+  .stop,
+  .stop:nth-child(even) {
+    min-height: 0;
+    --tilt: -1deg;
+  }
+  .stop .stop__card,
+  .stop:nth-child(even) .stop__card {
+    width: auto;
+    flex: 1;
+    margin-left: 66px;
+    padding-top: 40px;
+  }
+  .stop__card h3 {
+    padding-right: 62px; /* espacio del dibujo */
+  }
+  .stop__card .stop__date {
+    left: 14px;
+    font-size: 13px;
+  }
+  .stop .stop__art,
+  .stop:nth-child(even) .stop__art {
+    left: auto;
+    right: -4px;
+    top: -44px;
+    width: 104px;
+    z-index: 1;
+  }
+  .stop__pin {
+    left: 14px;
+  }
+  .stop:nth-child(even) .stop__pin {
+    left: 36px;
+  }
+  .stop__pin::before {
+    left: -15px;
+    width: 30px;
+    height: 30px;
+    border-width: 8px;
+  }
+}
+/* Celulares angostos: el dibujo baja para no tapar la fecha */
+@media (max-width: 380px) {
+  .stop .stop__art,
+  .stop:nth-child(even) .stop__art {
+    top: 16px;
+    right: 2px;
+    width: 68px;
+  }
+}

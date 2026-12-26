@@ -1,0 +1,28 @@
+/* Botón y texto que rueda al pasar el mouse */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--ink);
+  font: 700 13px/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex: none;
+}
+.roll {
+  display: block;
+  height: 1.5em; /* con menos, asoma la tilde de la copia de abajo (Ó, Í) */
+  overflow: hidden;
+}
+.roll span {
+  display: block;
+  line-height: 1.5em;
+  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.btn:hover .roll span,
+.nav__links a:hover .roll span {
+  transform: translateY(-100%);
+}

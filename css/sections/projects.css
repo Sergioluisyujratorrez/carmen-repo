@@ -1,0 +1,77 @@
+/* Proyectos destacados */
+.feat {
+  background: var(--dark);
+  color: var(--accent2);
+  padding: clamp(90px, 11vw, 130px) 0 clamp(0px, 2vw, 30px); /* poco abajo: los videos siguen con el mismo fondo */
+  overflow: hidden;
+  /* Alto de las imágenes. Crece con la pantalla para que las filas siempre la llenen. */
+  --fh: clamp(240px, 26vw, 700px);
+}
+.feat__head {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  margin-bottom: 44px;
+}
+.feat__rows {
+  display: grid;
+  gap: 40px;
+}
+.feat__row {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 0 16px;
+}
+.fcard {
+  flex: none;
+  width: calc(var(--fh) * var(--ratio));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.fthumb {
+  position: relative;
+  height: var(--fh);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.fthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s;
+}
+.fcard:hover img {
+  transform: scale(1.04);
+}
+.fcap b {
+  display: block;
+  margin-bottom: 6px;
+  font: 700 17px/1.25 var(--sans);
+  letter-spacing: -0.01em;
+}
+.fcap span {
+  font: 700 12px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.farrow {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fcard:hover .farrow {
+  transform: scale(1);
+}

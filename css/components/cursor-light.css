@@ -1,0 +1,38 @@
+/* Luz suave que acompaña al pincel. Son dos capas: una aviva los colores que toca y la otra
+   pone un resplandor muy leve, para que también se note sobre los fondos casi negros. */
+.light {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60; /* sobre la página y el menú, debajo de la ventana de video */
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+  will-change: transform;
+  --light: color-mix(in srgb, var(--highlight) 60%, #fff);
+  --power: 9%; /* fuerza de la luz: más alto = más brillo */
+  --none: transparent;
+  /* Se apaga de a poco hacia afuera, para que no se note el borde del círculo */
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--light) var(--power), var(--none)),
+    color-mix(in srgb, var(--light) calc(var(--power) * 0.72), var(--none)) 20%,
+    color-mix(in srgb, var(--light) calc(var(--power) * 0.4), var(--none)) 42%,
+    color-mix(in srgb, var(--light) calc(var(--power) * 0.14), var(--none)) 68%,
+    var(--none)
+  );
+}
+/* En este modo de mezcla, el negro no cambia nada y los tonos oscuros casi no se aclaran:
+   por eso las letras se siguen leyendo igual bajo la luz */
+.light--vivid {
+  mix-blend-mode: color-dodge;
+  --none: #000;
+  --light: color-mix(in srgb, var(--highlight) 45%, #fff);
+  --power: 26%;
+}
+.light.is-on {
+  opacity: 1;
+}
